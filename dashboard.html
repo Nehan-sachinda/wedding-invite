@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Client Wedding Dashboard</title>
+  <style>
+    :root {
+      --bg: #f6ede0;
+      --card: #fffdf8;
+      --soft: #fbf3e4;
+      --maroon: #6e1421;
+      --maroon-dark: #480a13;
+      --gold: #c3922b;
+      --ink: #2a1b17;
+      --muted: #6c5144;
+      --border: rgba(195, 146, 43, 0.35);
+      --green: #1e7e46;
+      --red: #a62639;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      padding: 24px 16px 60px;
+      line-height: 1.55;
+    }
+
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .top-header {
+      background: linear-gradient(135deg, var(--maroon) 0%, var(--maroon-dark) 100%);
+      color: #fdf6e6;
+      padding: 24px;
+      border-radius: 20px;
+      border: 1px solid rgba(226, 190, 103, 0.45);
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .top-header h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.85rem;
+      letter-spacing: 0.3px;
+    }
+
+    .top-header p {
+      font-size: 0.88rem;
+      color: #f3dfb3;
+      margin-top: 4px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 8px 24px rgba(56, 24, 14, 0.06);
+    }
+
+    .stat-label {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .stat-num {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--maroon);
+      margin-top: 4px;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px;
+      margin-bottom: 20px;
+      box-shadow: 0 10px 28px rgba(56, 24, 14, 0.07);
+    }
+
+    .panel h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.5rem;
+      color: var(--maroon);
+      margin-bottom: 14px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--ink);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #d8c39d;
+      background: #fffdf9;
+      font-family: inherit;
+      font-size: 0.9rem;
+      color: var(--ink);
+    }
+
+    textarea {
+      min-height: 84px;
+      resize: vertical;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: none;
+      background: var(--maroon);
+      color: #fff8ea;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn:hover { transform: translateY(-1px); opacity: 0.95; }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #cf9e34 0%, #9f7316 100%);
+      color: #fff;
+    }
+
+    .btn-outline {
+      background: #fffdf8;
+      color: var(--maroon);
+      border: 1.5px solid var(--gold);
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 0.78rem;
+    }
+
+    .btn-danger {
+      background: #fbe8eb;
+      color: var(--red);
+      border: 1px solid rgba(166, 38, 57, 0.25);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 14px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #efe2c8;
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    th {
+      background: var(--soft);
+      color: var(--maroon);
+      font-weight: 700;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .badge-yes {
+      background: #e3f6ea;
+      color: var(--green);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+
+    .badge-no {
+      background: #fde8ec;
+      color: var(--red);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+
+    .link-preview {
+      font-size: 0.78rem;
+      color: var(--muted);
+      word-break: break-all;
+    }
+
+    pre.code-box {
+      background: #221714;
+      color: #f8e8c8;
+      padding: 14px;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      overflow-x: auto;
+      margin-top: 12px;
+      line-height: 1.5;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--maroon-dark);
+      color: #fff6e0;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.25s ease;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top-header">
+      <div>
+        <h1 id="dash-couple-heading">Wedding Client Dashboard</h1>
+        <p>Manage Guest Links, Track Attending Guests &amp; Update Wedding Settings</p>
+      </div>
+      <div class="btn-row">
+        <a href="index.html" target="_blank" class="btn btn-gold">View Invitation</a>
+        <button type="button" id="export-csv-btn" class="btn btn-outline">Export CSV</button>
+      </div>
+    </div>
+
+    <!-- Summary Cards -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">Guest Links</div>
+        <div class="stat-num" id="stat-guests-total">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Joyfully Accepting</div>
+        <div class="stat-num" id="stat-rsvp-yes">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Declining</div>
+        <div class="stat-num" id="stat-rsvp-no">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Total Attending Guests</div>
+        <div class="stat-num" id="stat-headcount">0</div>
+      </div>
+    </div>
+
+    <!-- 1. Guest Name & Personalized Link Generator -->
+    <div class="panel">
+      <h2>1. Guest Names &amp; Personalized Links</h2>
+      <form id="add-guest-form" class="grid-2">
+        <div class="field">
+          <label>Guest or Family Name</label>
+          <input type="text" id="guest-name-input" placeholder="e.g., Kamal Perera or Dilani & Family" required />
+        </div>
+        <div class="field">
+          <label>Expected Guests (Optional)</label>
+          <input type="number" id="guest-count-input" min="1" max="20" value="2" />
+        </div>
+        <div class="field" style="grid-column: 1 / -1; margin-bottom: 0;">
+          <button type="submit" class="btn">Add Guest &amp; Generate Link</button>
+        </div>
+      </form>
+
+      <div class="field" style="margin-top: 16px;">
+        <label>Bulk Add Guest Names (One name per line)</label>
+        <textarea id="bulk-guests-input" placeholder="Nimal Silva&#10;Kasun & Tharushi&#10;Aunty Mallika"></textarea>
+        <div class="btn-row">
+          <button type="button" id="bulk-add-btn" class="btn btn-outline btn-sm">Add Bulk Names</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Guest Name</th>
+              <th>Est. Guests</th>
+              <th>Personalized Link</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="guest-links-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 2. Attendance / RSVP Count Tracker -->
+    <div class="panel">
+      <h2>2. Attending Guests Count Tracker</h2>
+      <form id="add-rsvp-form" class="grid-2">
+        <div class="field">
+          <label>Guest Name</label>
+          <input type="text" id="rsvp-g-name" placeholder="Guest name" required />
+        </div>
+        <div class="field">
+          <label>Status</label>
+          <select id="rsvp-g-status">
+            <option value="Joyfully Accepts">Joyfully Accepts</option>
+            <option value="Regretfully Declines">Regretfully Declines</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Number of Guests</label>
+          <input type="number" id="rsvp-g-count" min="0" max="25" value="2" required />
+        </div>
+        <div class="field">
+          <label>Note (Optional)</label>
+          <input type="text" id="rsvp-g-note" placeholder="e.g., Family / Note" />
+        </div>
+        <div class="field" style="grid-column: 1 / -1; margin-bottom: 0;">
+          <button type="submit" class="btn btn-gold">Record RSVP</button>
+        </div>
+      </form>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Guest</th>
+              <th>Status</th>
+              <th>Guests</th>
+              <th>Note</th>
+              <th>Remove</th>
+            </tr>
+          </thead>
+          <tbody id="rsvp-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 3. Wedding Details & CONFIG Generator -->
+    <div class="panel">
+      <h2>3. Wedding Details &amp; CONFIG Generator</h2>
+      <div class="grid-2">
+        <div class="field">
+          <label>Groom Name</label>
+          <input type="text" id="cfg-groom" value="Lahiru" />
+        </div>
+        <div class="field">
+          <label>Bride Name</label>
+          <input type="text" id="cfg-bride" value="Nipuni" />
+        </div>
+        <div class="field">
+          <label>Wedding Date &amp; Time (ISO)</label>
+          <input type="text" id="cfg-date-iso" value="2026-12-12T10:15:00" />
+        </div>
+        <div class="field">
+          <label>Display Date (Full)</label>
+          <input type="text" id="cfg-date-full" value="Saturday, 12th December 2026" />
+        </div>
+        <div class="field">
+          <label>Poruwa Time</label>
+          <input type="text" id="cfg-poruwa" value="10:15 AM" />
+        </div>
+        <div class="field">
+          <label>Reception Time</label>
+          <input type="text" id="cfg-reception" value="12:30 PM – 4:30 PM" />
+        </div>
+        <div class="field">
+          <label>Venue Name</label>
+          <input type="text" id="cfg-venue" value="The Rose Pavilion, Bentota" />
+        </div>
+        <div class="field">
+          <label>WhatsApp Number (Country code + number)</label>
+          <input type="text" id="cfg-whatsapp" value="94762309298" />
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" id="copy-config-btn" class="btn">Copy CONFIG for script.js</button>
+      </div>
+      <pre class="code-box" id="config-preview"></pre>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Copied!</div>
+
+  <script>
+    const GUEST_KEY = "wedding_standalone_guests_v1";
+    const RSVP_KEY = "wedding_standalone_rsvps_v1";
+    const CFG_KEY = "wedding_standalone_cfg_v1";
+
+    const defaultCfg = {
+      groomName: "Lahiru",
+      brideName: "Nipuni",
+      weddingDateISO: "2026-12-12T10:15:00",
+      displayDateShort: "12 . 12 . 2026",
+      displayDateFull: "Saturday, 12th December 2026",
+      poruwaTime: "10:15 AM",
+      receptionTime: "12:30 PM – 4:30 PM",
+      venueName: "The Rose Pavilion, Bentota",
+      whatsappNumber: "94762309298"
+    };
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2000);
+    }
+
+    function getBaseInviteUrl() {
+      const loc = window.location;
+      if (loc.protocol === "file:") {
+        return loc.href.replace(/dashboard\.html.*$/i, "index.html");
+      }
+      const cleanPath = loc.pathname.replace(/dashboard\.html$/i, "");
+      return `${loc.origin}${cleanPath.endsWith("/") ? cleanPath : cleanPath + "/"}`;
+    }
+
+    function buildGuestLink(name) {
+      const base = getBaseInviteUrl();
+      const sep = base.includes("?") ? "&" : "?";
+      return `${base}${sep}guest=${encodeURIComponent(name.trim())}`;
+    }
+
+    function loadGuests() {
+      return JSON.parse(localStorage.getItem(GUEST_KEY)) || [];
+    }
+
+    function saveGuests(list) {
+      localStorage.setItem(GUEST_KEY, JSON.stringify(list));
+    }
+
+    function loadRsvps() {
+      return JSON.parse(localStorage.getItem(RSVP_KEY)) || [];
+    }
+
+    function saveRsvps(list) {
+      localStorage.setItem(RSVP_KEY, JSON.stringify(list));
+    }
+
+    function loadCfg() {
+      return { ...defaultCfg, ...(JSON.parse(localStorage.getItem(CFG_KEY)) || {}) };
+    }
+
+    function saveCfg(cfg) {
+      localStorage.setItem(CFG_KEY, JSON.stringify(cfg));
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, (m) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    function renderAll() {
+      const guests = loadGuests();
+      const rsvps = loadRsvps();
+      const cfg = loadCfg();
+
+      document.getElementById("dash-couple-heading").textContent =
+        `${cfg.groomName} & ${cfg.brideName} — Client Dashboard`;
+
+      const yesList = rsvps.filter((r) => r.status === "Joyfully Accepts");
+      const noList = rsvps.filter((r) => r.status !== "Joyfully Accepts");
+      const totalHeadcount = yesList.reduce((sum, r) => sum + (Number(r.count) || 0), 0);
+
+      document.getElementById("stat-guests-total").textContent = guests.length;
+      document.getElementById("stat-rsvp-yes").textContent = yesList.length;
+      document.getElementById("stat-rsvp-no").textContent = noList.length;
+      document.getElementById("stat-headcount").textContent = totalHeadcount;
+
+      const gTbody = document.getElementById("guest-links-tbody");
+      gTbody.innerHTML = "";
+      guests.forEach((g, idx) => {
+        const link = buildGuestLink(g.name);
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><strong>${escapeHtml(g.name)}</strong></td>
+          <td>${Number(g.count) || 1}</td>
+          <td><div class="link-preview">${escapeHtml(link)}</div></td>
+          <td>
+            <div class="btn-row" style="margin-top:0;">
+              <button type="button" class="btn btn-sm btn-gold copy-link-btn" data-link="${escapeHtml(link)}">Copy</button>
+              <button type="button" class="btn btn-sm btn-danger del-guest-btn" data-idx="${idx}">Delete</button>
+            </div>
+          </td>
+        `;
+        gTbody.appendChild(tr);
+      });
+
+      const rTbody = document.getElementById("rsvp-tbody");
+      rTbody.innerHTML = "";
+      rsvps.forEach((r, idx) => {
+        const isYes = r.status === "Joyfully Accepts";
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><strong>${escapeHtml(r.name)}</strong></td>
+          <td><span class="${isYes ? "badge-yes" : "badge-no"}">${escapeHtml(r.status)}</span></td>
+          <td>${Number(r.count) || 0}</td>
+          <td>${escapeHtml(r.note || "-")}</td>
+          <td><button type="button" class="btn btn-sm btn-danger del-rsvp-btn" data-idx="${idx}">X</button></td>
+        `;
+        rTbody.appendChild(tr);
+      });
+
+      document.getElementById("cfg-groom").value = cfg.groomName;
+      document.getElementById("cfg-bride").value = cfg.brideName;
+      document.getElementById("cfg-date-iso").value = cfg.weddingDateISO;
+      document.getElementById("cfg-date-full").value = cfg.displayDateFull;
+      document.getElementById("cfg-poruwa").value = cfg.poruwaTime;
+      document.getElementById("cfg-reception").value = cfg.receptionTime;
+      document.getElementById("cfg-venue").value = cfg.venueName;
+      document.getElementById("cfg-whatsapp").value = cfg.whatsappNumber;
+
+      document.getElementById("config-preview").textContent = `const CONFIG = {
+  groomName: "${cfg.groomName}",
+  brideName: "${cfg.brideName}",
+  weddingDateISO: "${cfg.weddingDateISO}",
+  displayDateShort: "${cfg.displayDateShort}",
+  displayDateFull: "${cfg.displayDateFull}",
+  poruwaTime: "${cfg.poruwaTime}",
+  receptionTime: "${cfg.receptionTime}",
+  venueName: "${cfg.venueName}",
+  whatsappNumber: "${cfg.whatsappNumber}"
+};`;
+    }
+
+    document.getElementById("add-guest-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("guest-name-input").value.trim();
+      const count = Number(document.getElementById("guest-count-input").value) || 1;
+      if (!name) return;
+      const list = loadGuests();
+      list.unshift({ name, count });
+      saveGuests(list);
+      document.getElementById("guest-name-input").value = "";
+      renderAll();
+      showToast("Guest link added!");
+    });
+
+    document.getElementById("bulk-add-btn").addEventListener("click", () => {
+      const raw = document.getElementById("bulk-guests-input").value;
+      const lines = raw.split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
+      if (!lines.length) return;
+      const list = loadGuests();
+      lines.forEach((name) => list.unshift({ name, count: 2 }));
+      saveGuests(list);
+      document.getElementById("bulk-guests-input").value = "";
+      renderAll();
+      showToast(`${lines.length} guests added!`);
+    });
+
+    document.getElementById("guest-links-tbody").addEventListener("click", (e) => {
+      const copyBtn = e.target.closest(".copy-link-btn");
+      if (copyBtn) {
+        navigator.clipboard.writeText(copyBtn.dataset.link).then(() => showToast("Link copied!"));
+        return;
+      }
+      const delBtn = e.target.closest(".del-guest-btn");
+      if (delBtn) {
+        const list = loadGuests();
+        list.splice(Number(delBtn.dataset.idx), 1);
+        saveGuests(list);
+        renderAll();
+      }
+    });
+
+    document.getElementById("add-rsvp-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("rsvp-g-name").value.trim();
+      const status = document.getElementById("rsvp-g-status").value;
+      const count = Number(document.getElementById("rsvp-g-count").value) || 0;
+      const note = document.getElementById("rsvp-g-note").value.trim();
+      if (!name) return;
+      const list = loadRsvps();
+      list.unshift({ name, status, count, note });
+      saveRsvps(list);
+      document.getElementById("rsvp-g-name").value = "";
+      document.getElementById("rsvp-g-note").value = "";
+      renderAll();
+      showToast("RSVP recorded!");
+    });
+
+    document.getElementById("rsvp-tbody").addEventListener("click", (e) => {
+      const delBtn = e.target.closest(".del-rsvp-btn");
+      if (delBtn) {
+        const list = loadRsvps();
+        list.splice(Number(delBtn.dataset.idx), 1);
+        saveRsvps(list);
+        renderAll();
+      }
+    });
+
+    ["cfg-groom", "cfg-bride", "cfg-date-iso", "cfg-date-full", "cfg-poruwa", "cfg-reception", "cfg-venue", "cfg-whatsapp"]
+      .forEach((id) => {
+        document.getElementById(id).addEventListener("input", () => {
+          const current = loadCfg();
+          saveCfg({
+            ...current,
+            groomName: document.getElementById("cfg-groom").value,
+            brideName: document.getElementById("cfg-bride").value,
+            weddingDateISO: document.getElementById("cfg-date-iso").value,
+            displayDateFull: document.getElementById("cfg-date-full").value,
+            poruwaTime: document.getElementById("cfg-poruwa").value,
+            receptionTime: document.getElementById("cfg-reception").value,
+            venueName: document.getElementById("cfg-venue").value,
+            whatsappNumber: document.getElementById("cfg-whatsapp").value
+          });
+          renderAll();
+        });
+      });
+
+    document.getElementById("copy-config-btn").addEventListener("click", () => {
+      const text = document.getElementById("config-preview").textContent;
+      navigator.clipboard.writeText(text).then(() => showToast("CONFIG copied!"));
+    });
+
+    document.getElementById("export-csv-btn").addEventListener("click", () => {
+      const rsvps = loadRsvps();
+      const rows = [["Name", "Status", "Guests", "Note"]];
+      rsvps.forEach((r) => rows.push([r.name, r.status, r.count, r.note || ""]));
+      const csv = rows.map((row) => row.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "wedding-rsvp-list.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
