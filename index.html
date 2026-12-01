@@ -15,23 +15,44 @@
 
   <div class="app-container">
     <!-- 1. COVER / TAP TO OPEN SCREEN -->
-    <div id="cover-screen">
-      <div class="cover-border">
-        <p class="sub-label">Together With Their Families</p>
-        <div class="couple-script" id="cover-groom">Lahiru</div>
-        <div class="amp">&amp;</div>
-        <div class="couple-script" id="cover-bride">Nipuni</div>
-        <div class="cover-date" id="cover-date-text">12 . 12 . 2026</div>
+    <div id="cover-screen" class="royal-cover">
+      <div class="royal-frame">
+        <!-- Slow Rotating Top Mandala -->
+        <div class="mandala-top" aria-hidden="true">
+          <div class="mandala-spinner"></div>
+        </div>
+
+        <div class="cover-top-bar">
+          <span class="badge-pill" id="sample-badge">SAMPLE</span>
+          <button type="button" id="skip-cover-btn" class="badge-pill badge-btn">Skip</button>
+        </div>
+
+        <p class="royal-eyebrow">YOU ARE CORDIALLY INVITED TO<br>CELEBRATE THE WEDDING OF</p>
+
+        <div class="gold-divider"><span>❖</span></div>
+
+        <h1 class="royal-couple-title">
+          <span id="cover-groom">Lahiru</span>
+          <span class="amp-gold">&amp;</span>
+          <span id="cover-bride">Nipuni</span>
+        </h1>
+
+        <div class="gold-divider"><span>❖</span></div>
+
+        <p class="royal-date" id="cover-date-text">12 . 12 . 2026</p>
 
         <div class="guest-box">
-          <p>An Invitation For</p>
+          <p>For</p>
           <h3 id="guest-name-display">Our Cherished Guest</h3>
         </div>
 
-        <button class="wax-seal-btn" id="open-invite-btn">
-          <span>TAP TO</span>
-          <span>OPEN</span>
+        <button type="button" class="royal-open-btn" id="open-invite-btn">
+          <span>TAP TO OPEN</span>
         </button>
+
+        <div class="royal-illustration-wrap">
+          <img id="cover-illustration-img" src="" alt="Wedding Illustration" class="royal-illustration-img" />
+        </div>
       </div>
     </div>
 
