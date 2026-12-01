@@ -1,21 +1,19 @@
 /* =========================================
-   DIGITAL WEDDING INVITATION - FULL CSS
+   ROYAL IVORY & GOLD WEDDING INVITATION CSS
    ========================================= */
 
 :root {
-  --ivory-bg: #f6ebd6;
-  --ivory-card: #fbf4e4;
-  --ivory-soft: #fdf8ee;
-  --maroon: #6d1623;
-  --maroon-dark: #490d16;
-  --gold: #c4952c;
-  --gold-dark: #9b7217;
-  --ink: #2c1e1b;
-  --muted: #6c5247;
-  --border-gold: rgba(196, 149, 44, 0.45);
-  --shadow-soft: 0 14px 36px rgba(58, 25, 18, 0.1);
-  --radius-lg: 22px;
-  --radius-md: 14px;
+  --cream-outer: #f5ead4;
+  --cream-card: #fbf3e2;
+  --cream-soft: #fdf8ee;
+  --maroon: #6e1421;
+  --maroon-dark: #480a13;
+  --gold: #c3922b;
+  --gold-light: #e2be67;
+  --ink: #2c1c18;
+  --muted: #6c4f41;
+  --border-gold: rgba(195, 146, 43, 0.45);
+  --shadow-card: 0 18px 44px rgba(56, 24, 14, 0.12);
 }
 
 *,
@@ -32,134 +30,120 @@ html {
 
 body {
   font-family: "Poppins", sans-serif;
-  background: radial-gradient(circle at top, #fdf9f0 0%, var(--ivory-bg) 70%, #efe0c3 100%);
+  background: radial-gradient(circle at top, #fdf8ee 0%, var(--cream-outer) 72%, #eedcb9 100%);
   color: var(--ink);
-  line-height: 1.65;
+  line-height: 1.6;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
 
-/* =========================================
-   FLOATING MUSIC BUTTON
-   ========================================= */
-
+/* Floating Music Button */
 .music-float {
   position: fixed;
-  top: 16px;
-  right: 16px;
-  z-index: 1001;
-  width: 44px;
-  height: 44px;
+  top: 14px;
+  right: 14px;
+  z-index: 1200;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
-  border: 1.5px solid var(--border-gold);
-  background: rgba(251, 244, 228, 0.94);
+  border: 1px solid rgba(195, 146, 43, 0.55);
+  background: rgba(255, 250, 240, 0.92);
   color: var(--maroon);
-  font-size: 1.05rem;
+  font-size: 1rem;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  box-shadow: var(--shadow-soft);
-  transition: transform 0.25s ease, background-color 0.25s ease;
+  box-shadow: 0 6px 16px rgba(56, 24, 14, 0.14);
+  transition: transform 0.2s ease;
 }
 
 .music-float:hover {
-  transform: scale(1.08);
-  background: #fffdf8;
+  transform: scale(1.06);
 }
 
 /* =========================================
-   1. ROYAL COVER + SLOW MANDALA + DOOR OPEN
+   COVER SCREEN (MATCHING REFERENCE LAYOUT)
    ========================================= */
 
-#cover-screen.royal-cover {
+#cover-screen.invite-cover {
   position: fixed;
   inset: 0;
-  z-index: 999;
+  z-index: 1000;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 12px;
-  background: #f5ead6;
+  padding: 10px;
+  background: #f4e8d1;
   overflow-y: auto;
   perspective: 1400px;
-  transition: opacity 0.6s ease 0.75s, visibility 0.6s ease 0.75s;
+  transition: opacity 0.5s ease 0.75s, visibility 0.5s ease 0.75s;
 }
 
-#cover-screen.royal-cover.opened.done {
+#cover-screen.invite-cover.done {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
 }
 
-.royal-frame {
+.invite-sheet {
   position: relative;
   width: 100%;
   max-width: 440px;
-  min-height: 92vh;
+  min-height: 94vh;
   margin: auto;
-  padding: 22px 20px 24px;
+  padding: 18px 20px 18px;
   text-align: center;
   background:
-    radial-gradient(circle at 50% 8%, rgba(212, 168, 67, 0.16), transparent 45%),
-    linear-gradient(180deg, #fbf4e4 0%, #f7ebd4 55%, #f3e4c8 100%);
-  border: 1.5px solid rgba(196, 150, 48, 0.65);
+    radial-gradient(circle at 50% 6%, rgba(226, 178, 66, 0.18), transparent 45%),
+    linear-gradient(180deg, #fcf6e8 0%, #f8edd7 52%, #f4e5c8 100%);
+  border: 1.5px solid rgba(195, 146, 43, 0.65);
   box-shadow:
-    inset 0 0 0 6px rgba(251, 244, 228, 0.9),
-    inset 0 0 0 7.5px rgba(196, 150, 48, 0.35),
-    0 20px 50px rgba(58, 25, 18, 0.18);
+    inset 0 0 0 6px rgba(252, 246, 232, 0.9),
+    inset 0 0 0 7.5px rgba(195, 146, 43, 0.35),
+    0 20px 48px rgba(56, 24, 14, 0.16);
   overflow: hidden;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  transition: opacity 0.45s ease, transform 0.55s ease;
+  z-index: 2;
+  transition: opacity 0.4s ease, transform 0.5s ease;
 }
 
-#cover-screen.royal-cover.door-opening .royal-frame {
+#cover-screen.invite-cover.door-opening .invite-sheet {
   opacity: 0;
-  transform: scale(0.95);
+  transform: scale(0.96);
   pointer-events: none;
 }
 
-/* Slow Rotating Top Mandala */
-.mandala-top {
+/* Slow Rotating Mandala at Top */
+.top-mandala-box {
   position: absolute;
-  top: -125px;
+  top: -135px;
   left: 50%;
   transform: translateX(-50%);
-  width: 310px;
-  height: 310px;
-  border-radius: 50%;
-  overflow: hidden;
+  width: 340px;
+  height: 340px;
   pointer-events: none;
   z-index: 0;
 }
 
-.mandala-spinner {
+.top-mandala-spinner {
   width: 100%;
   height: 100%;
-  border-radius: 50%;
-  background:
-    repeating-conic-gradient(
-      from 0deg,
-      rgba(196, 146, 36, 0.22) 0deg 6deg,
-      transparent 6deg 18deg
-    ),
-    repeating-radial-gradient(
-      circle at center,
-      rgba(196, 146, 36, 0.28) 0px,
-      rgba(196, 146, 36, 0.28) 2px,
-      transparent 2px,
-      transparent 16px
-    );
-  border: 1.5px dashed rgba(182, 130, 26, 0.5);
   transform-origin: center center;
-  animation: slowMandalaSpin 40s linear infinite;
+  animation: gentleMandalaSpin 42s linear infinite;
   will-change: transform;
 }
 
-@keyframes slowMandalaSpin {
+.mandala-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+@keyframes gentleMandalaSpin {
   from {
     transform: rotate(0deg);
   }
@@ -168,195 +152,196 @@ body {
   }
 }
 
-.royal-frame > * {
+.invite-sheet > *:not(.top-mandala-box) {
   position: relative;
   z-index: 1;
 }
 
-.cover-top-bar {
+/* SAMPLE & Skip Pills */
+.cover-top-pills {
   width: 100%;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 8px;
+  margin-bottom: 4px;
 }
 
-.badge-pill {
-  background: rgba(255, 251, 243, 0.92);
-  color: #5b3a29;
-  border: 1px solid rgba(186, 142, 46, 0.45);
+.pill-chip {
+  background: rgba(255, 250, 240, 0.94);
+  color: #5c3b28;
+  border: 1px solid rgba(195, 146, 43, 0.45);
   border-radius: 999px;
   padding: 5px 14px;
   font-size: 0.76rem;
   font-weight: 600;
-  letter-spacing: 0.6px;
-  box-shadow: 0 4px 12px rgba(70, 35, 20, 0.08);
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 10px rgba(60, 28, 14, 0.08);
 }
 
-.badge-btn {
+.pill-btn {
   cursor: pointer;
 }
 
-.royal-eyebrow {
+/* Eyebrow & Divider */
+.invite-eyebrow {
   font-size: 0.72rem;
   letter-spacing: 2.1px;
   text-transform: uppercase;
-  color: #6f4c3b;
+  color: #6b4938;
   font-weight: 500;
-  line-height: 1.6;
-  margin-top: 6px;
+  line-height: 1.55;
+  margin-top: 2px;
 }
 
-.gold-divider {
+.ornament-rule {
   width: 100%;
-  max-width: 210px;
+  max-width: 220px;
   display: flex;
   align-items: center;
-  gap: 10px;
-  color: #c2932b;
-  font-size: 0.78rem;
-  margin: 6px auto;
+  gap: 8px;
+  margin: 4px auto;
 }
 
-.gold-divider::before,
-.gold-divider::after {
-  content: "";
+.ornament-rule span {
   flex: 1;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(194, 147, 43, 0.65), transparent);
+  background: linear-gradient(90deg, transparent, rgba(195, 146, 43, 0.65), transparent);
 }
 
-.royal-couple-title {
-  font-family: "Great Vibes", "Cormorant Garamond", serif;
-  font-size: clamp(2.3rem, 8.5vw, 3.3rem);
-  font-weight: 500;
+.ornament-rule i {
+  font-style: normal;
+  font-size: 0.75rem;
+  color: var(--gold);
+}
+
+/* Couple Names Inline */
+.cover-couple-inline {
+  font-family: "Alex Brush", "Great Vibes", serif;
+  font-size: clamp(2.45rem, 9.2vw, 3.35rem);
+  font-weight: 400;
   color: var(--maroon);
-  line-height: 1.12;
+  line-height: 1.08;
   margin: 2px 0;
 }
 
-.royal-couple-title .amp-gold {
-  display: block;
-  font-family: "Cormorant Garamond", serif;
-  font-size: 1.3rem;
-  font-style: italic;
-  color: var(--gold-dark);
-  margin: 2px 0;
+.cover-amp {
+  font-family: "Great Vibes", serif;
+  color: var(--gold);
+  margin: 0 8px;
+  font-size: 0.88em;
 }
 
-.royal-date {
+/* Date & Guest */
+.cover-full-date {
   font-family: "Cormorant Garamond", serif;
   font-size: 1.15rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--maroon);
-  letter-spacing: 0.8px;
-  margin-top: 6px;
+  margin-top: 2px;
 }
 
-.guest-box {
-  margin: 8px 0 12px;
-}
-
-.guest-box p {
+.cover-for-guest {
   font-family: "Cormorant Garamond", serif;
   font-style: italic;
-  font-size: 0.95rem;
-  color: var(--muted);
+  font-size: 1.02rem;
+  color: #5c3b28;
+  margin: 4px 0 10px;
 }
 
-.guest-box h3 {
-  font-family: "Cormorant Garamond", serif;
-  font-style: italic;
-  font-size: 1.2rem;
-  font-weight: 700;
-  color: var(--ink);
-}
-
-.royal-open-btn {
-  background: #fbf4e4;
-  color: #5b3a29;
-  border: 1.5px solid #c59834;
+/* Double-Bordered TAP TO OPEN Pill */
+.tap-open-pill {
+  background: #fbf3e2;
+  color: #5c3b28;
+  border: 1.5px solid #c59632;
   border-radius: 999px;
-  padding: 11px 32px;
+  padding: 10px 34px;
   font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 2.3px;
   text-transform: uppercase;
   cursor: pointer;
   box-shadow:
-    0 0 0 4px #fbf4e4,
-    0 0 0 5.2px rgba(197, 152, 52, 0.55),
-    0 8px 18px rgba(80, 40, 20, 0.12);
-  transition: transform 0.22s ease, background-color 0.22s ease;
+    0 0 0 4px #fbf3e2,
+    0 0 0 5.2px rgba(197, 150, 50, 0.55),
+    0 8px 18px rgba(70, 35, 15, 0.12);
+  transition: transform 0.2s ease, background-color 0.2s ease;
 }
 
-.royal-open-btn:hover {
+.tap-open-pill:hover {
   transform: translateY(-2px);
   background: #fff9ec;
 }
 
-.royal-illustration-wrap {
+/* Bottom Illustration */
+.cover-bottom-art {
   width: 100%;
-  max-width: 390px;
-  margin-top: 12px;
+  max-width: 400px;
+  margin-top: 8px;
 }
 
-.royal-illustration-img {
+.cover-art-photo {
   width: 100%;
-  max-height: 230px;
+  max-height: 195px;
   object-fit: contain;
   display: block;
   margin: 0 auto;
 }
 
-.royal-illustration-img[src=""] {
-  display: none;
+.cover-art-fallback {
+  width: 100%;
 }
 
-/* Luxury Double Doors Animation */
-#cover-screen.royal-cover::before,
-#cover-screen.royal-cover::after {
+.art-svg {
+  width: 100%;
+  height: auto;
+  max-height: 165px;
+  display: block;
+}
+
+/* Luxury Double Doors (ONLY visible when .door-opening is added on click) */
+#cover-screen.invite-cover::before,
+#cover-screen.invite-cover::after {
   content: "";
   position: fixed;
   top: 0;
   bottom: 0;
   width: 50vw;
-  z-index: 5;
+  z-index: 20;
   pointer-events: none;
   opacity: 0;
   background:
-    linear-gradient(160deg, rgba(229, 190, 90, 0.18), rgba(0, 0, 0, 0.45)),
+    linear-gradient(160deg, rgba(226, 190, 90, 0.16), rgba(0, 0, 0, 0.45)),
     linear-gradient(180deg, var(--maroon) 0%, var(--maroon-dark) 100%);
-  transition: transform 1.1s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.25s ease;
+  transition: transform 1.05s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.2s ease;
 }
 
-#cover-screen.royal-cover::before {
+#cover-screen.invite-cover::before {
   left: 0;
   transform-origin: left center;
   border-right: 2px solid rgba(226, 185, 86, 0.85);
 }
 
-#cover-screen.royal-cover::after {
+#cover-screen.invite-cover::after {
   right: 0;
   transform-origin: right center;
   border-left: 2px solid rgba(226, 185, 86, 0.85);
 }
 
-#cover-screen.royal-cover.door-opening::before,
-#cover-screen.royal-cover.door-opening::after {
+#cover-screen.invite-cover.door-opening::before,
+#cover-screen.invite-cover.door-opening::after {
   opacity: 1;
 }
 
-#cover-screen.royal-cover.door-opening::before {
+#cover-screen.invite-cover.door-opening::before {
   transform: translateX(-100%) rotateY(20deg);
 }
 
-#cover-screen.royal-cover.door-opening::after {
+#cover-screen.invite-cover.door-opening::after {
   transform: translateX(100%) rotateY(-20deg);
 }
 
 /* =========================================
-   2. MAIN INVITATION SECTIONS
+   MAIN INVITATION SECTIONS
    ========================================= */
 
 .app-container {
@@ -366,13 +351,13 @@ body {
 }
 
 .section {
-  background: var(--ivory-card);
+  background: var(--cream-card);
   border: 1px solid var(--border-gold);
-  border-radius: var(--radius-lg);
+  border-radius: 20px;
   padding: 28px 22px;
   margin-bottom: 20px;
   text-align: center;
-  box-shadow: var(--shadow-soft);
+  box-shadow: var(--shadow-card);
 }
 
 .section.compact-top {
@@ -397,9 +382,9 @@ body {
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
-  border-radius: var(--radius-md);
+  border-radius: 14px;
   border: 3px solid #fffdf8;
-  box-shadow: 0 12px 26px rgba(58, 25, 18, 0.14);
+  box-shadow: 0 12px 26px rgba(56, 24, 14, 0.14);
 }
 
 .seal-badge {
@@ -420,11 +405,10 @@ body {
 }
 
 .couple-script {
-  font-family: "Great Vibes", "Cormorant Garamond", serif;
-  font-size: clamp(2.2rem, 7vw, 3rem);
-  font-weight: 500;
+  font-family: "Alex Brush", "Great Vibes", serif;
+  font-size: clamp(2.3rem, 7.5vw, 3.1rem);
   color: var(--maroon);
-  line-height: 1.2;
+  line-height: 1.15;
 }
 
 .lead-text,
@@ -445,9 +429,9 @@ body {
 }
 
 .time-box {
-  background: var(--ivory-soft);
+  background: var(--cream-soft);
   border: 1px solid var(--border-gold);
-  border-radius: var(--radius-md);
+  border-radius: 14px;
   padding: 12px 6px;
 }
 
@@ -482,7 +466,7 @@ body {
 .event-row {
   padding: 10px 14px;
   margin-bottom: 10px;
-  background: var(--ivory-soft);
+  background: var(--cream-soft);
   border-left: 3px solid var(--gold);
   border-radius: 10px;
 }
@@ -491,7 +475,7 @@ body {
   font-size: 0.78rem;
   text-transform: uppercase;
   letter-spacing: 0.8px;
-  color: var(--gold-dark);
+  color: #9b7217;
 }
 
 .event-row p {
@@ -505,7 +489,7 @@ body {
   width: 100%;
   height: 250px;
   border: 1px solid var(--border-gold);
-  border-radius: var(--radius-md);
+  border-radius: 14px;
   margin-bottom: 14px;
 }
 
@@ -534,7 +518,7 @@ body {
 .form-control:focus {
   outline: none;
   border-color: var(--gold);
-  box-shadow: 0 0 0 3px rgba(196, 149, 44, 0.16);
+  box-shadow: 0 0 0 3px rgba(195, 146, 43, 0.16);
 }
 
 .btn {
@@ -581,7 +565,7 @@ body {
 }
 
 .wish-item {
-  background: var(--ivory-soft);
+  background: var(--cream-soft);
   border: 1px solid var(--border-gold);
   border-radius: 12px;
   padding: 12px 14px;
@@ -625,7 +609,7 @@ footer {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .mandala-spinner {
+  .top-mandala-spinner {
     animation: none;
   }
 }
