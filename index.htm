@@ -1,1 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital Wedding Invitation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
 
+  <!-- Background Music -->
+  <audio id="bg-music" loop></audio>
+  <button class="music-float" id="music-toggle" title="Toggle Music">🎵</button>
+
+  <div class="app-container">
+    <!-- 1. COVER / TAP TO OPEN SCREEN -->
+    <div id="cover-screen">
+      <div class="cover-border">
+        <p class="sub-label">Together With Their Families</p>
+        <div class="couple-script" id="cover-groom">Lahiru</div>
+        <div class="amp">&amp;</div>
+        <div class="couple-script" id="cover-bride">Nipuni</div>
+        <div class="cover-date" id="cover-date-text">12 . 12 . 2026</div>
+
+        <div class="guest-box">
+          <p>An Invitation For</p>
+          <h3 id="guest-name-display">Our Cherished Guest</h3>
+        </div>
+
+        <button class="wax-seal-btn" id="open-invite-btn">
+          <span>TAP TO</span>
+          <span>OPEN</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 2. HERO & COUNTDOWN SECTION -->
+    <section class="section">
+      <p class="sub-label">We Are Getting Married</p>
+      <div class="envelope-wrapper">
+        <img id="couple-img" class="couple-photo" src="" alt="Couple Photo">
+        <div class="seal-badge">♥</div>
+      </div>
+
+      <h1 class="couple-script" id="main-names">Lahiru &amp; Nipuni</h1>
+      <p class="lead-text">
+        Request the pleasure of your company at their marriage ceremony
+      </p>
+
+      <!-- Live Countdown -->
+      <div class="countdown-grid">
+        <div class="time-box"><span id="days">00</span><small>Days</small></div>
+        <div class="time-box"><span id="hours">00</span><small>Hours</small></div>
+        <div class="time-box"><span id="minutes">00</span><small>Mins</small></div>
+        <div class="time-box"><span id="seconds">00</span><small>Secs</small></div>
+      </div>
+    </section>
+
+    <!-- 3. EVENT DETAILS & VENUE -->
+    <section class="section compact-top">
+      <h2 class="section-title">Wedding Details</h2>
+      <div class="info-card">
+        <div class="event-row">
+          <h4>Date</h4>
+          <p id="detail-date">Saturday, 12th December 2026</p>
+        </div>
+        <div class="event-row">
+          <h4>Poruwa Ceremony</h4>
+          <p id="detail-poruwa">10:15 AM</p>
+        </div>
+        <div class="event-row">
+          <h4>Reception</h4>
+          <p id="detail-reception">12:30 PM – 4:30 PM</p>
+        </div>
+        <div class="event-row">
+          <h4>Venue</h4>
+          <p id="detail-venue">The Rose Pavilion, Bentota</p>
+        </div>
+
+        <a id="calendar-btn" href="#" target="_blank" class="btn btn-outline">📅 Save to Google Calendar</a>
+      </div>
+    </section>
+
+    <!-- 4. GOOGLE MAP DIRECTIONS -->
+    <section class="section compact-top">
+      <h2 class="section-title">Location Map</h2>
+      <div class="info-card">
+        <p class="helper-text">Tap below to open navigation in Google Maps</p>
+        <div class="map-box">
+          <iframe id="map-iframe" src="" loading="lazy"></iframe>
+        </div>
+        <a id="map-link-btn" href="#" target="_blank" class="btn">📍 Get Directions</a>
+      </div>
+    </section>
+
+    <!-- 5. RSVP TO WHATSAPP -->
+    <section class="section compact-top">
+      <h2 class="section-title">Confirm Attendance</h2>
+      <div class="info-card">
+        <form id="rsvp-form">
+          <div class="form-group">
+            <label>Your Full Name</label>
+            <input type="text" id="rsvp-name" class="form-control" placeholder="Enter your name" required>
+          </div>
+          <div class="form-group">
+            <label>Will you attend?</label>
+            <select id="rsvp-status" class="form-control">
+              <option value="Joyfully Accepts">Joyfully Accepts (පැමිණේ)</option>
+              <option value="Regretfully Declines">Regretfully Declines (පැමිණීමට නොහැක)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Number of Guests</label>
+            <select id="rsvp-guests" class="form-control">
+              <option value="1 Person">1 Person</option>
+              <option value="2 Persons">2 Persons</option>
+              <option value="3 Persons">3 Persons</option>
+              <option value="4 Persons">4 Persons</option>
+              <option value="Family (5+)">Family (5+)</option>
+            </select>
+          </div>
+          <button type="submit" class="btn full-btn">💬 Send RSVP via WhatsApp</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 6. GUESTBOOK WISHES -->
+    <section class="section compact-top">
+      <h2 class="section-title">Guestbook</h2>
+      <div class="info-card">
+        <p class="helper-text spaced-bottom">Leave a warm wish for the couple</p>
+        <form id="wish-form">
+          <div class="form-group">
+            <input type="text" id="wish-name" class="form-control" placeholder="Your Name" required>
+          </div>
+          <div class="form-group">
+            <textarea id="wish-text" class="form-control" rows="3" maxlength="300" placeholder="Write your blessing or wish..." required></textarea>
+          </div>
+          <button type="button" id="idea-btn" class="btn btn-outline inline-btn">✨ Wish Idea</button>
+          <button type="submit" class="btn inline-btn">Send Wish</button>
+        </form>
+
+        <div class="wish-list" id="wish-list"></div>
+      </div>
+    </section>
+
+    <footer>
+      We look forward to celebrating with you ♥
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
