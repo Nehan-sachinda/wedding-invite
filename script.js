@@ -14,6 +14,8 @@ const CONFIG = {
   googleMapsLink: "https://maps.google.com/?q=Bentota+Sri+Lanka",
   googleMapsEmbed: "https://maps.google.com/maps?q=Bentota%20Sri%20Lanka&t=&z=13&ie=UTF8&iwloc=&output=embed",
   couplePhotoUrl: "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=600&q=80",
+  coverIllustrationUrl: "", // Kandyan couple/perahera image URL or path (leave empty for built-in SVG)
+  showSampleBadge: true,
   musicUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"
 };
 
@@ -30,7 +32,7 @@ function setAttr(id, attr, value) {
 // Apply Config to Page
 setText("cover-groom", CONFIG.groomName);
 setText("cover-bride", CONFIG.brideName);
-setText("cover-date-text", CONFIG.displayDateShort);
+setText("cover-date-text", CONFIG.displayDateFull || CONFIG.displayDateShort);
 setText("main-names", `${CONFIG.groomName} & ${CONFIG.brideName}`);
 setText("detail-date", CONFIG.displayDateFull);
 setText("detail-poruwa", CONFIG.poruwaTime);
@@ -39,6 +41,27 @@ setText("detail-venue", CONFIG.venueName);
 setAttr("couple-img", "src", CONFIG.couplePhotoUrl);
 setAttr("map-link-btn", "href", CONFIG.googleMapsLink);
 setAttr("map-iframe", "src", CONFIG.googleMapsEmbed);
+
+// Show custom illustration image if provided, otherwise keep clean SVG artwork
+const coverArtImg = document.getElementById("cover-illustration-img");
+const coverArtFallback = document.getElementById("cover-art-fallback");
+if (coverArtImg) {
+  if (CONFIG.coverIllustrationUrl && CONFIG.coverIllustrationUrl.trim() !== "") {
+    coverArtImg.src = CONFIG.coverIllustrationUrl.trim();
+    coverArtImg.style.display = "block";
+    if (coverArtFallback) coverArtFallback.style.display = "none";
+  } else {
+    coverArtImg.removeAttribute("src");
+    coverArtImg.style.display = "none";
+    if (coverArtFallback) coverArtFallback.style.display = "block";
+  }
+}
+
+// Toggle SAMPLE badge visibility
+const sampleBadge = document.getElementById("sample-badge");
+if (sampleBadge && CONFIG.showSampleBadge === false) {
+  sampleBadge.style.display = "none";
+}
 
 const music = document.getElementById("bg-music");
 if (music && CONFIG.musicUrl) {
@@ -61,28 +84,35 @@ if (guestParam && guestParam.trim() !== "") {
 let isPlaying = false;
 const musicBtn = document.getElementById("music-toggle");
 const openBtn = document.getElementById("open-invite-btn");
+const skipBtn = document.getElementById("skip-cover-btn");
 const coverScreen = document.getElementById("cover-screen");
 
-if (openBtn) {
-  openBtn.addEventListener("click", () => {
-    if (coverScreen) {
-      coverScreen.classList.add("opened");
-      coverScreen.classList.add("door-opening");
-      setTimeout(() => {
-        coverScreen.classList.add("done");
-      }, 1250);
-    }
+function triggerCoverOpen() {
+  if (coverScreen) {
+    coverScreen.classList.add("opened");
+    coverScreen.classList.add("door-opening");
+    setTimeout(() => {
+      coverScreen.classList.add("done");
+    }, 1250);
+  }
 
-    if (music) {
-      music.play().then(() => {
-        isPlaying = true;
-        if (musicBtn) musicBtn.textContent = "🔊";
-      }).catch(() => {
-        isPlaying = false;
-        if (musicBtn) musicBtn.textContent = "🔇";
-      });
-    }
-  });
+  if (music) {
+    music.play().then(() => {
+      isPlaying = true;
+      if (musicBtn) musicBtn.textContent = "🔊";
+    }).catch(() => {
+      isPlaying = false;
+      if (musicBtn) musicBtn.textContent = "🔇";
+    });
+  }
+}
+
+if (openBtn) {
+  openBtn.addEventListener("click", triggerCoverOpen);
+}
+
+if (skipBtn) {
+  skipBtn.addEventListener("click", triggerCoverOpen);
 }
 
 if (musicBtn) {
