@@ -14,7 +14,7 @@ const CONFIG = {
   googleMapsLink: "https://maps.google.com/?q=Bentota+Sri+Lanka",
   googleMapsEmbed: "https://maps.google.com/maps?q=Bentota%20Sri%20Lanka&t=&z=13&ie=UTF8&iwloc=&output=embed",
   couplePhotoUrl: "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=600&q=80",
-  coverIllustrationUrl: "perahera-couple.png", // Kandyan couple/perahera image URL or path (leave empty for built-in SVG)
+  coverIllustrationUrl: "perahera-couple.png.jpg", // Kandyan couple/perahera image URL or path (leave empty for built-in SVG)
   showSampleBadge: true,
   musicUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"
 };
