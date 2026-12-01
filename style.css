@@ -282,8 +282,14 @@ body {
 
 .cover-art-photo {
   width: 100%;
-  max-height: 195px;
+  max-width: 390px;
+  max-height: 215px;
   object-fit: contain;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  mix-blend-mode: multiply;
+  isolation: isolate;
   display: block;
   margin: 0 auto;
 }
@@ -613,17 +619,4 @@ footer {
   .top-mandala-spinner {
     animation: none;
   }
-}
-.cover-art-photo {
-  width: 100%;
-  max-width: 390px;
-  max-height: 215px;
-  object-fit: contain;
-  border: none;
-  border-radius: 0;
-  box-shadow: none;
-  mix-blend-mode: multiply;
-  isolation: isolate;
-  display: block;
-  margin: 0 auto;
 }
