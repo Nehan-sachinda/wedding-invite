@@ -1,3 +1,4 @@
+
 // ==========================================
 // CLIENT CONFIGURATION (Edit per client)
 // ==========================================
@@ -236,6 +237,7 @@ if (wishForm) {
 
     if (textEl) textEl.value = "";
     renderWishes();
+    coverIllustrationUrl: "perahera-couple.png",
   });
 }
 
